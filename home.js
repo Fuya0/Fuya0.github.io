@@ -5,7 +5,7 @@
   if (location.protocol === 'file:' || ['localhost', '127.0.0.1'].includes(location.hostname)) {
     for (const attr of ['href', 'data-link']) {
       for (const node of document.querySelectorAll('[' + attr + '^="/"]')) {
-        node.setAttribute(attr, 'https://fuya0.github.io' + node.getAttribute(attr))
+        node.setAttribute(attr, 'https://fuya0.cn' + node.getAttribute(attr))
       }
     }
   }
@@ -118,7 +118,12 @@
     menu.setAttribute('aria-expanded',String(open))
     menu.setAttribute('aria-label',open?'关闭菜单':'打开菜单')
   }
-  menu.addEventListener('click',()=>openMenu(!bar.classList.contains('open')))
+  menu.addEventListener('click',event=>{
+    const open=!bar.classList.contains('open')
+    openMenu(open)
+    // The links precede the toggle in tab order.
+    if(open && event.detail===0) nav[0].focus({preventScroll:true})
+  })
   document.addEventListener('click',e=>{if(!menu.contains(e.target)) openMenu(false)})
   document.addEventListener('keydown',e=>{
     if(e.key==='Escape' && bar.classList.contains('open')){ openMenu(false);menu.focus() }
@@ -161,7 +166,6 @@
       $('#tech').textContent=el.parentNode.querySelector('small').textContent
       $('#repo').href='https://github.com/Fuya0/'+repo
       $('.detail-image img').src=image.src
-      $('.detail-image').classList.toggle('compact',el.querySelector('.compact')!==null)
       links.hidden=!link
       if(link){
         links.querySelector('span').textContent=text
