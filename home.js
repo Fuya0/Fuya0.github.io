@@ -1,6 +1,14 @@
 (() => {
   'use strict'
   const $ = selector => document.querySelector(selector)
+  // Keep local previews connected to the published projects.
+  if (location.protocol === 'file:' || ['localhost', '127.0.0.1'].includes(location.hostname)) {
+    for (const attr of ['href', 'data-link']) {
+      for (const node of document.querySelectorAll('[' + attr + '^="/"]')) {
+        node.setAttribute(attr, 'https://fuya0.github.io' + node.getAttribute(attr))
+      }
+    }
+  }
   const root = document.documentElement
   const bar = $('#topbar')
   const menu = $('#menu')
