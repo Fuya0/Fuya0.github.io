@@ -176,7 +176,10 @@
       $('#project-intro').textContent=el.parentNode.querySelector('p').textContent
       $('#tech').textContent=el.parentNode.querySelector('small').textContent
       $('#repo').href='https://github.com/Fuya0/'+repo
-      $('.detail-image img').src=image.src
+      const preview=$('.detail-image img')
+      preview.sizes='(max-width:555px) 92vw, 510px'
+      preview.srcset=image.srcset
+      preview.src=image.src
       links.hidden=!link
       if(link){
         links.querySelector('span').textContent=text
