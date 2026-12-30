@@ -75,15 +75,26 @@
       pen.beginPath();pen.moveTo(x1,y1);pen.lineTo(x1-dx,y1+dx*.37);pen.stroke()
       star(x1-dx,y1+dx*.37,.85,.91)
     }
-    // A continuation of the contour lines under the profile's height field.
+    // Echo the relief's lines at the two edges of the sky.
+    const bend=Math.min(w/1440,1.18)
+    pen.lineWidth=.85
+    pen.strokeStyle=light?'#328bd4':'#459aff'
+    for(let i=0;i<14;i++){
+      const t=i/13
+      pen.globalAlpha=(light?.19:.27)*(1-t*.75)
+      pen.beginPath()
+      pen.moveTo(-3,bend*(172-106*t))
+      pen.bezierCurveTo(bend*43,bend*(31-40*t),bend*(198-155*t),bend*33,bend*(282-190*t),-5)
+      pen.stroke()
+    }
     const gradient = pen.createLinearGradient(0,0,w,0)
     for (const [stop,color] of [[0,'#22b9e2'],[.22,'#0b8bb993'],[.41,'#3899ff'],[.65,'#686bed68'],[.93,'#875aff'],[1,'#8d49fe']]) gradient.addColorStop(stop,color)
     pen.strokeStyle = gradient
-    pen.lineWidth = .73
-    const sy = Math.min(1,w/1140)
-    for (let i=0; i<38; i++) {
-      const f=i/37
-      pen.globalAlpha = (light?.24:.32)*(1-f*.76)
+    pen.lineWidth = .84
+    const sy = Math.min(1,w/1140,h/605)
+    for (let i=0; i<29; i++) {
+      const f=i/28
+      pen.globalAlpha = (light?.29:.49)*(1-f*.78)
       pen.beginPath()
       pen.moveTo(-5,h-sy*(129-171*f))
       pen.bezierCurveTo(.17*w,h-sy*(-42+96*f),.33*w,h-sy*(22-80*f),.45*w,h-sy*(86-59*f))
