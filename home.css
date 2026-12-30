@@ -95,7 +95,7 @@ h1 svg{width:100%}
 [data-theme=light] .terrain::before{opacity:.36}
 [data-theme=light] .terrain::after{opacity:.19}
 .relief{user-select:none}
-.glint{background:url(assets/light.png) 0/100% 100%;mask:linear-gradient(112deg,transparent 36%,#0009 48%,transparent 56%) 130% 0/320% 100% no-repeat;mix-blend-mode:screen;opacity:0}
+.glint{background:url(assets/relief.png) 0/100% 100%;filter:brightness(1.5);mask:linear-gradient(112deg,transparent 36%,#0009 48%,transparent 56%) 130% 0/320% 100% no-repeat;mix-blend-mode:screen;opacity:0}
 .terrain:hover .glint{animation:scan 2.1s ease-in-out}
 @keyframes scan{15%,75%{opacity:.72}to{mask-position:-30% 0;opacity:0}}
 .pin,.signal{position:absolute;color:var(--tone,#ad8cff);height:var(--rise,14%);width:2px;background:linear-gradient(currentColor,transparent);isolation:isolate}
