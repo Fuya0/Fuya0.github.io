@@ -197,6 +197,71 @@
     if(event.clientX<rect.left || event.clientX>rect.right || event.clientY<rect.top || event.clientY>rect.bottom) detail.close()
   })
 
+  // Start the first verse when the visitor reaches About.
+  function setupVerses() {
+    const box = $('.verse')
+    const lines = $('.verses')
+    const slides = [...lines.children]
+    const toggle = box.querySelector('[data-verse="play"]')
+    const motion = matchMedia('(prefers-reduced-motion: reduce)')
+    let paused = motion.matches
+    let index = 0, inView = false, timer, startTouch
+
+    function schedule() {
+      clearTimeout(timer)
+      if (!paused && inView && !document.hidden) {
+        timer = setTimeout(() => show(1), 8000)
+      }
+    }
+    function show(step) {
+      slides[index].classList.remove('writing')
+      slides[index].hidden = true
+      index = (index + step + slides.length) % slides.length
+      slides[index].hidden = false
+      slides[index].classList.toggle('writing', !paused && !motion.matches)
+      $('.verse-count span').textContent = String(index + 1).padStart(2,'0')
+      schedule()
+    }
+    function setPaused(value) {
+      paused = value
+      toggle.classList.toggle('paused', paused)
+      toggle.title = paused ? '播放轮播' : '暂停轮播'
+      toggle.setAttribute('aria-label', toggle.title)
+      lines.setAttribute('aria-live', paused ? 'polite' : 'off')
+      if (paused) slides[index].classList.remove('writing')
+      schedule()
+    }
+    box.querySelector('[data-verse="prev"]').addEventListener('click', () => show(-1))
+    box.querySelector('[data-verse="next"]').addEventListener('click', () => show(1))
+    toggle.addEventListener('click', () => setPaused(!paused))
+    box.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        e.preventDefault()
+        show(e.key === 'ArrowLeft' ? -1 : 1)
+      }
+    })
+    lines.addEventListener('touchstart', e => {
+      startTouch = e.touches.length === 1 ? e.touches[0] : null
+    }, {passive:true})
+    lines.addEventListener('touchend', e => {
+      if (!startTouch) return
+      const dx = e.changedTouches[0].clientX - startTouch.clientX
+      const dy = e.changedTouches[0].clientY - startTouch.clientY
+      if (Math.abs(dx) > Math.max(42, 1.5*Math.abs(dy))) show(dx < 0 ? 1 : -1)
+      startTouch = null
+    }, {passive:true})
+    motion.addEventListener('change', () => { if (motion.matches) setPaused(true) })
+    document.addEventListener('visibilitychange', schedule)
+    setPaused(paused)
+    $('.verse-controls').hidden = false
+    new IntersectionObserver(([entry]) => {
+      inView = entry.intersectionRatio >= .25
+      if (inView) show(0)
+      else schedule()
+    }, {threshold:.25}).observe(box)
+  }
+  setupVerses()
+
   let reset
   $('#copy').addEventListener('click',async()=>{
     const mail=$('.contact a')

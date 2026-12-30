@@ -168,17 +168,28 @@ h2 .icon{color:var(--accent);font-size:1.05em;stroke-width:1.75}
   display:grid;grid-template-columns:minmax(0,1fr) 33%;grid-template-areas:"bio verse" "reach verse";
   align-items:center;gap:20px 5%;color:var(--soft);font-size:clamp(16px,1.2vw,18px);line-height:1.9
 }
-.bio{grid-area:bio}
-.bio p{text-wrap:balance}
-.bio p:first-child span{display:inline-block}
-.bio p:first-child{font-size:1.12em;font-weight:540;color:var(--text)}
-.bio p+p{margin-top:8px}
-.verse{
-  grid-area:verse;justify-self:end;
-  color:var(--ink);font:400 clamp(24px,2.45vw,36px)/1.55 "Ma Shan Zheng","Kaiti SC",KaiTi,"Noto Serif SC",serif;
-  letter-spacing:.08em
+.bio{grid-area:bio;color:var(--text);line-height:1.6}
+.bio p+p{margin-top:10px}
+.verse{grid-area:verse;justify-self:end;color:var(--ink)}
+.verses{
+  font:400 clamp(24px,2.45vw,36px)/1.55 "Ma Shan Zheng","Kaiti SC",KaiTi,serif;
+  letter-spacing:.08em;touch-action:pan-y pinch-zoom
 }
-.verse p+p{padding-inline-start:2em}
+.verses span{display:block;width:max-content;white-space:nowrap}
+.verses span+span{margin-inline-start:2em}
+.verses .writing span{animation:inscribe .94s steps(8,end) both}
+.verses .writing span+span{animation-delay:1.12s}
+@keyframes inscribe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+.verse-controls{display:flex;align-items:center;margin-top:12px;color:var(--soft)}
+.verse-count{font:500 14px/1 var(--latin);font-variant-numeric:tabular-nums;color:var(--muted)}
+.verse-count span{color:var(--accent)}
+.verse-rule{flex:1;height:1px;background:var(--line);margin:0 11px 0 16px}
+.verse-controls button{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;font-size:19px}
+.verse-controls button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.verse-controls button:hover,.verse-controls button:focus-visible{color:var(--accent);background:var(--button)}
+.verse-controls [data-verse=play]{color:var(--text);border:1px solid var(--line);font-size:17px}
+.verse-controls [data-verse=play] .icon:first-child{stroke-width:3.2}
+.verse-controls [data-verse=play]:not(.paused) svg+svg,.verse-controls .paused svg:first-child{display:none}
 .reach{grid-area:reach;display:flex;gap:28px;align-items:center;color:var(--text);font:500 17px/1.5 var(--latin)}
 .profile{display:flex;min-height:36px;font-variant-numeric:slashed-zero}
 .contact{gap:12px;position:relative}
@@ -241,7 +252,8 @@ dialog button{position:absolute;z-index:2;width:38px;top:14px;right:14px;color:w
   .reach{gap:28px;width:fit-content}
   .profile .icon:last-child{margin-left:4px;margin-right:0}
   .about-layout{grid-template-columns:1fr;grid-template-areas:"bio" "verse" "reach";gap:22px;font-size:16px}
-  .verse{justify-self:start;font-size:30px}
+  .verse{justify-self:start}
+  .verses{font-size:30px}
   .signal::after{width:27px;height:9px}
 }
 @media(max-width:740px){
@@ -291,7 +303,8 @@ dialog button{position:absolute;z-index:2;width:38px;top:14px;right:14px;color:w
   .paper-links,.paper p{font-size:14px}
   .contours{left:28%;opacity:.17;mask-image:linear-gradient(105deg,transparent 12%,#000)}
   [data-theme=light] .contours{opacity:.12}
-  .verse{font-size:min(7.6vw,31px)}
+  .verses{font-size:min(7.6vw,31px)}
+  .bio{font-size:clamp(15px,4.15vw,17px)}
   .reach{display:grid;grid-template-columns:1fr;gap:3px;font-size:16px}
   .profile .icon:last-child{margin-left:auto;margin-right:8px}
   .detail-body{padding:21px}
