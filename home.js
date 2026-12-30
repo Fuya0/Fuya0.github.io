@@ -197,70 +197,55 @@
     if(event.clientX<rect.left || event.clientX>rect.right || event.clientY<rect.top || event.clientY>rect.bottom) detail.close()
   })
 
-  // Start the first verse when the visitor reaches About.
-  function setupVerses() {
-    const box = $('.verse')
-    const lines = $('.verses')
-    const slides = [...lines.children]
-    const toggle = box.querySelector('[data-verse="play"]')
+  // Keep the entire couplet in the layout while its characters appear.
+  function setupSignature() {
+    const signature = $('.verses')
+    const poems = [...signature.children]
     const motion = matchMedia('(prefers-reduced-motion: reduce)')
-    let paused = motion.matches
-    let index = 0, inView = false, timer, startTouch
+    let current = 0
+    let onScreen = false
 
-    function schedule() {
-      clearTimeout(timer)
-      if (!paused && inView && !document.hidden) {
-        timer = setTimeout(() => show(1), 8000)
+    function write(poem) {
+      if (!poem.querySelector('i')) {
+        let delay = 0
+        for (const line of poem.children) {
+          const letters = Array.from(line.textContent, (char, i) => {
+            const glyph = document.createElement('i')
+            glyph.textContent = char
+            glyph.style.animationDelay = delay + 'ms'
+            // Read each line in a 2–2–3 rhythm, with a breath at the comma.
+            delay += [118, 175, 102, 208, 130, 106, 159, 438][i]
+            return glyph
+          })
+          line.replaceChildren(...letters)
+        }
       }
+      poem.hidden = false
+      poem.classList.add('signing')
     }
-    function show(step) {
-      slides[index].classList.remove('writing')
-      slides[index].hidden = true
-      index = (index + step + slides.length) % slides.length
-      slides[index].hidden = false
-      slides[index].classList.toggle('writing', !paused && !motion.matches)
-      $('.verse-count span').textContent = String(index + 1).padStart(2,'0')
-      schedule()
+
+    function sync() {
+      const active = onScreen && !document.hidden && !motion.matches
+      signature.classList.toggle('resting', !active)
+      if (motion.matches) poems[current].classList.remove('signing')
+      if (active && !poems[current].classList.contains('signing')) write(poems[current])
     }
-    function setPaused(value) {
-      paused = value
-      toggle.classList.toggle('paused', paused)
-      toggle.title = paused ? '播放轮播' : '暂停轮播'
-      toggle.setAttribute('aria-label', toggle.title)
-      lines.setAttribute('aria-live', paused ? 'polite' : 'off')
-      if (paused) slides[index].classList.remove('writing')
-      schedule()
-    }
-    box.querySelector('[data-verse="prev"]').addEventListener('click', () => show(-1))
-    box.querySelector('[data-verse="next"]').addEventListener('click', () => show(1))
-    toggle.addEventListener('click', () => setPaused(!paused))
-    box.addEventListener('keydown', e => {
-      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
-        e.preventDefault()
-        show(e.key === 'ArrowLeft' ? -1 : 1)
-      }
+
+    signature.addEventListener('animationend', event => {
+      if (event.target !== poems[current] || event.animationName !== 'fade-signature') return
+      poems[current].classList.remove('signing')
+      poems[current].hidden = true
+      current = (current + 1) % poems.length
+      write(poems[current])
     })
-    lines.addEventListener('touchstart', e => {
-      startTouch = e.touches.length === 1 ? e.touches[0] : null
-    }, {passive:true})
-    lines.addEventListener('touchend', e => {
-      if (!startTouch) return
-      const dx = e.changedTouches[0].clientX - startTouch.clientX
-      const dy = e.changedTouches[0].clientY - startTouch.clientY
-      if (Math.abs(dx) > Math.max(42, 1.5*Math.abs(dy))) show(dx < 0 ? 1 : -1)
-      startTouch = null
-    }, {passive:true})
-    motion.addEventListener('change', () => { if (motion.matches) setPaused(true) })
-    document.addEventListener('visibilitychange', schedule)
-    setPaused(paused)
-    $('.verse-controls').hidden = false
     new IntersectionObserver(([entry]) => {
-      inView = entry.intersectionRatio >= .25
-      if (inView) show(0)
-      else schedule()
-    }, {threshold:.25}).observe(box)
+      onScreen = entry.intersectionRatio >= .35
+      sync()
+    }, {threshold:.35}).observe(signature)
+    motion.addEventListener('change', sync)
+    document.addEventListener('visibilitychange', sync)
   }
-  setupVerses()
+  setupSignature()
 
   let reset
   $('#copy').addEventListener('click',async()=>{

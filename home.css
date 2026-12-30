@@ -177,25 +177,20 @@ h2 .icon{color:var(--accent);font-size:1.05em;stroke-width:1.75}
 }
 .verses span{display:block;width:max-content;white-space:nowrap}
 .verses span+span{margin-inline-start:2em}
-.verses .writing span{animation:inscribe .94s steps(8,end) both}
-.verses .writing span+span{animation-delay:1.12s}
-@keyframes inscribe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
-.verse-controls{display:flex;align-items:center;margin-top:12px;color:var(--soft)}
-.verse-count{font:500 14px/1 var(--latin);font-variant-numeric:tabular-nums;color:var(--muted)}
-.verse-count span{color:var(--accent)}
-.verse-rule{flex:1;height:1px;background:var(--line);margin:0 11px 0 16px}
-.verse-controls button{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;font-size:19px}
-.verse-controls button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
-.verse-controls button:hover,.verse-controls button:focus-visible{color:var(--accent);background:var(--button)}
-.verse-controls [data-verse=play]{color:var(--text);border:1px solid var(--line);font-size:17px}
-.verse-controls [data-verse=play] .icon:first-child{stroke-width:3.2}
-.verse-controls [data-verse=play]:not(.paused) svg+svg,.verse-controls .paused svg:first-child{display:none}
+.verses i{font-style:normal}
+.verses .signing i{display:inline-block;animation:ink-letter .19s ease-out both}
+.verses .signing{animation:fade-signature .55s ease-in 7.45s forwards}
+.verses.resting .signing,.verses.resting .signing i{animation-play-state:paused}
+@keyframes ink-letter{from{opacity:0;transform:translateY(1px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fade-signature{from{opacity:1}to{opacity:0}}
 .reach{grid-area:reach;display:flex;gap:28px;align-items:center;color:var(--text);font:500 17px/1.5 var(--latin)}
-.profile{display:flex;min-height:36px;font-variant-numeric:slashed-zero}
-.contact{gap:12px;position:relative}
-.reach .icon{font-size:21px}
-.contact #copy,.profile .icon:last-child{font-size:18px;color:var(--muted);margin-left:auto}
-.profile .icon:last-child{margin-right:8px}
+.reach a,.contact{display:flex;align-items:center;height:40px}
+.profile{font-variant-numeric:slashed-zero}
+.contact{gap:10px;position:relative}
+.reach a .icon:first-child{font-size:21px}
+.contact #copy,.profile .icon:last-child{color:var(--muted);font-size:18px;margin-left:auto}
+.contact #copy{height:40px;width:36px}
+.profile .icon:last-child{margin-right:9px}
 .feedback{position:absolute;right:0;top:100%;font-size:14px;color:var(--accent)}
 footer{margin-top:var(--space);padding:30px 0 40px;border-top:1px solid var(--line);justify-content:space-between;color:var(--muted)}
 dialog{border:1px solid var(--line);color:var(--text);background:var(--surface);border-radius:22px;padding:0;width:min(510px,92vw);max-width:unset;box-shadow:0 22px 88px #03082366}
@@ -250,7 +245,6 @@ dialog button{position:absolute;z-index:2;width:38px;top:14px;right:14px;color:w
   .paper{padding:26px}
   .contours{left:66%}
   .reach{gap:28px;width:fit-content}
-  .profile .icon:last-child{margin-left:4px;margin-right:0}
   .about-layout{grid-template-columns:1fr;grid-template-areas:"bio" "verse" "reach";gap:22px;font-size:16px}
   .verse{justify-self:start}
   .verses{font-size:30px}
@@ -306,7 +300,6 @@ dialog button{position:absolute;z-index:2;width:38px;top:14px;right:14px;color:w
   .verses{font-size:min(7.6vw,31px)}
   .bio{font-size:clamp(15px,4.15vw,17px)}
   .reach{display:grid;grid-template-columns:1fr;gap:3px;font-size:16px}
-  .profile .icon:last-child{margin-left:auto;margin-right:8px}
   .detail-body{padding:21px}
   .detail-body .btn{padding-inline:13px}
   .detail-body p{font-size:15px}
